@@ -29,21 +29,19 @@ git clone https://github.com/OmBudhiraja/zsh-config.git ~/code/p/zsh-config
 ```
 
 Then open a new terminal. `install.sh` works from wherever the repo is cloned.
-It adds `source …/init.zsh` to the top of `~/.zshrc` (creating the file if
-needed, backing it up if not), does nothing if it's already there, and warns if
-`~/.zshrc` still loads Oh My Zsh.
+It adds a marked `# >>> zsh-config >>>` block to the top of `~/.zshrc`
+(creating the file if needed, backing it up if not). The block only loads
+`init.zsh` if it exists, and otherwise prints a one-line hint, so the shell
+always opens.
 
-## Manual setup
+Running it again is safe: it does nothing if the block is already correct.
+It also warns if `~/.zshrc` still loads Oh My Zsh.
 
-In `~/.zshrc`, replace the Oh My Zsh lines (`export ZSH=…`, `ZSH_THEME=…`,
-`plugins=(…)`, `source $ZSH/oh-my-zsh.sh`) with:
+**Moved the repo?** Run `install.sh` from the new location; it updates the
+path in the block.
 
-```zsh
-source ~/code/p/zsh-config/init.zsh
-```
-
-Extra completion folders (`fpath=(… $fpath)`) must be added **before** that
-line, so `compinit` sees them.
+Extra completion folders (`fpath=(… $fpath)`) must be added **before** the
+block, so `compinit` sees them.
 
 Caches (completion dump, feature probes) go to `~/.cache/zsh-config`, not the repo.
 
