@@ -21,7 +21,19 @@ auto-update prompts.
 Deliberately left out: the `git` plugin's ~200 aliases (`gst`, `gco`, …;
 unused), the `omz` CLI, auto-update, diagnostics, and the other lib files.
 
-## Use
+## Set up on a new machine
+
+```sh
+git clone https://github.com/OmBudhiraja/zsh-config.git ~/code/p/zsh-config
+~/code/p/zsh-config/install.sh
+```
+
+Then open a new terminal. `install.sh` works from wherever the repo is cloned.
+It adds `source …/init.zsh` to the top of `~/.zshrc` (creating the file if
+needed, backing it up if not), does nothing if it's already there, and warns if
+`~/.zshrc` still loads Oh My Zsh.
+
+## Manual setup
 
 In `~/.zshrc`, replace the Oh My Zsh lines (`export ZSH=…`, `ZSH_THEME=…`,
 `plugins=(…)`, `source $ZSH/oh-my-zsh.sh`) with:
