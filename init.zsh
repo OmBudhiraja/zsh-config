@@ -5,15 +5,11 @@
 #   fpath=(... extra completion dirs ... $fpath)   # optional, must come first
 #   source ~/code/p/zsh-config/init.zsh
 #
-# Files in lib/ and themes/ are verbatim copies from Oh My Zsh (MIT, see
-# LICENSE), so they can be diffed against upstream. This loader replaces
-# oh-my-zsh.sh.
+# Files in lib/ and themes/ are copies from Oh My Zsh (MIT, see LICENSE);
+# README.md lists the few local changes. This loader replaces oh-my-zsh.sh.
 
 # Folder this file lives in.
 ZSH_CONFIG_DIR="${${(%):-%x}:a:h}"
-
-# A few copied functions (e.g. uninstall_oh_my_zsh) mention $ZSH; point it here.
-ZSH="$ZSH_CONFIG_DIR"
 
 # Cache for completion dumps and feature probes, kept out of the repo.
 ZSH_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh-config"

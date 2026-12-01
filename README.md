@@ -37,9 +37,13 @@ Caches (completion dump, feature probes) go to `~/.cache/zsh-config`, not the re
 
 ## Updating from upstream
 
-Everything in `lib/` and `themes/` is a verbatim copy of Oh My Zsh at commit
-`74965c96098134b192f00084f966b4b02438a739` (2026-09-22). To see what changed
-upstream later:
+Everything in `lib/` and `themes/` is copied from Oh My Zsh at commit
+`74965c96098134b192f00084f966b4b02438a739` (2026-09-22), unchanged except:
+
+- `lib/functions.zsh`: removed `uninstall_oh_my_zsh` and `upgrade_oh_my_zsh`,
+  which only work with a full Oh My Zsh install.
+
+To see what changed upstream later:
 
 ```zsh
 diff -r lib ~/path/to/ohmyzsh/lib
